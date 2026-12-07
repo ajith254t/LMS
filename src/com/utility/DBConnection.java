@@ -20,7 +20,7 @@ public class DBConnection {
         // Step 2: Establish the connection
         try {
             con = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/smart_building_db",
+                    "jdbc:mysql://localhost:3306/lms_db",
                     "root",
                     "batman");
             IO.println("Connection established at loc: " + con);
