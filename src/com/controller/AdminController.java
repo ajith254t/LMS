@@ -14,7 +14,7 @@ public class AdminController {
 
     public void displayMenu(){
         IO.println("----------ADMIN------------");
-        IO.println("1 to onboard instructor"); //-- u guys do it
+        IO.println("1 to onboard instructor"); 
         IO.println("2 to view course info");
         IO.println("3 to view learner info");
         IO.println("4 to view instructor info");
