@@ -2,17 +2,20 @@ package com.controller;
 
 import com.dao.AuthDao;
 import com.dao.impl.AuthDaoImpl;
+import com.dto.CourseDto;
 import com.enums.Role;
 import com.exception.InvalidCredentialsException;
  import com.model.Contact;
 import com.model.Learner;
 import com.model.User;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class AuthController {
     AuthDao authDao = new AuthDaoImpl();
     Scanner sc = new Scanner(System.in);
+    AdminController adminController = new AdminController();
 
     public void displayMenu(){
         IO.println("----------LOGIN------------");
@@ -30,8 +33,34 @@ public class AuthController {
         try{
             Role role = authDao.login(username,password);
             IO.println("Welcome " + username);
-            
-            IO.println("Menu of " + role + " will be displayed");
+            switch(role){
+                case Role.LEARNER -> {}
+                case Role.INSTRUCTOR -> {}
+                case Role.ADMIN -> {
+                    while(true){
+                        adminController.displayMenu();
+                        int input = sc.nextInt();
+                        if(input == 0)
+                            break;
+                        switch(input){
+                            case 1 ->{
+                                 // instructor signup
+                                adminController.instructorSignUp();
+                                break;
+                            }
+                            case 2 ->{
+                                List<CourseDto> list =  adminController.getCoursesInfo();
+                                list.forEach(System.out :: println);
+                                break;
+                            }
+                            default -> {
+                                IO.println("invalid input, try again");
+                            }
+                        }
+                    }
+                }
+            }
+
         }
         catch(InvalidCredentialsException e) {
             IO.println(e.getMessage());
@@ -44,11 +73,13 @@ public class AuthController {
         String username = sc.nextLine();
         IO.println("Enter password: ");
         String password = sc.nextLine();
-        IO.println("Enter primary contact Number: ");
+        IO.println("Enter primary contact: ");
         String phone = sc.nextLine();
         IO.println("Enter main email: ");
         String email = sc.nextLine();
-        
+        // skipping address as address_id can be null
+
+        // prepare objects and give objects to dao
         User user = new User(username, password, Role.LEARNER, true);
         Contact contact = new Contact();
         contact.setPrimaryContact(phone);
