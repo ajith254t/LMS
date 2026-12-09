@@ -36,7 +36,34 @@ public class LearnerController {
                   enrolledCourses.forEach(System.out::println);
                      }
                    } 
-    case 2->{}
+    
+                   
+                case 2 -> {
+                 IO.println("Enter Learner ID:");
+                 int learnerId = sc.nextInt();
+
+                    List<CourseDto> courses = learnerDao.viewAllCourses();
+                if (courses.isEmpty()) {
+                      IO.println("No courses available.");
+                      } else {
+                          IO.println("===== Available Courses =====");
+                          courses.forEach(System.out::println);
+  
+                          IO.println("Enter Course ID to enroll:");
+                       int courseId = sc.nextInt();
+                        sc.nextLine(); // consume leftover newline
+
+                        IO.println("Enter Coupon Code (or press Enter for none):");
+                     String coupon = sc.nextLine();
+
+                      boolean enrolled = learnerDao.enrollInCourse(learnerId, courseId, coupon);
+                      if (enrolled) {
+                          IO.println("Enrolled successfully in Course ID: " + courseId);
+                         } else {
+                               IO.println("Could not enroll. Invalid Course ID or already enrolled.");
+                             }
+                            }
+                         }   
                 case 3->{
                     Map<String, List<CourseDto>> map = learnerDao.viewCoursesByInstructorV1();
                     for(String key :map.keySet()){ 

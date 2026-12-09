@@ -17,7 +17,15 @@ import java.util.stream.Collectors;
 public class LearnerDaoImpl implements LearnerDao {
     AdminRepository adminRepository = new AdminRepository();
     LearnerRepository learnerRepository = new LearnerRepository();
-    
+    @Override
+          public List<CourseDto> viewAllCourses() {
+              return learnerRepository.getAllCourses();
+                      }
+
+           @Override
+             public boolean enrollInCourse(int learnerId, int courseId, String coupon) {
+               return learnerRepository.enrollInCourse(learnerId, courseId, coupon);
+                }
     
     @Override
     public Map<String, List<CourseDto>> viewCoursesByInstructorV1() {
