@@ -28,5 +28,24 @@ public class AdminDaoImpl implements AdminDao {
     @Override
 public List<InstructorDto> getInstructorInfo() {
     return adminRepository.getInstructorInfo();
-}
+     }
+     @Override
+    public List<CourseDto> getCourseInfoByDepartment() {
+        List<CourseDto> list = adminRepository.getCourseInfo(); 
+        
+
+        List<String> listDept =
+                list.stream()   
+                        .map(c-> c.departmentName())  
+                        .distinct() 
+                        .toList(); 
+
+        int count = 1;
+        for(String dept : listDept){
+            IO.println("Press " + count++ + " for " + dept);
+        }
+
+        return null;
+    }
+
 }

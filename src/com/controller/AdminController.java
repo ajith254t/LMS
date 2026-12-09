@@ -10,7 +10,7 @@ import com.model.Address;
 import com.model.Contact;
 import com.model.Instructor;
 import com.model.User;
-
+import java.util.stream.Stream;
 import java.util.List;
 import java.util.Scanner;
 
@@ -25,12 +25,13 @@ public class AdminController {
         IO.println("2 to view course info");
         IO.println("3 to view learner info");
         IO.println("4 to view instructor info");
+        IO.println("5 to view course info for specific department");
         IO.println("0 to Exit");
         IO.println("---------------------------");
     }
 
     public void instructorSignUp() {
-        sc.nextLine(); // consume leftover newline from menu nextInt()
+        sc.nextLine(); 
 
         IO.println("Enter instructor name: ");
         String name = sc.nextLine();
@@ -90,5 +91,10 @@ public class AdminController {
 
     public List<InstructorDto> getInstructorInfo() {
         return adminDao.getInstructorInfo();
+    }
+    public List<CourseDto> getCourseInfoByDepartment() {
+        return adminDao.getCourseInfoByDepartment();
+
+
     }
 }
