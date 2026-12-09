@@ -5,9 +5,9 @@ import com.enums.Role;
 import com.exception.InvalidCredentialsException;
 import com.model.Learner;
 import com.repository.AuthRepository;
-import com.utility.DBConnection;
+//import com.utility.DBConnection;
 
-import java.sql.Connection;
+//import java.sql.Connection;
 import java.sql.SQLException;
 
 public class AuthDaoImpl implements AuthDao {

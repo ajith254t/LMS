@@ -6,8 +6,11 @@ import com.dto.InstructorDto;
 import com.repository.AdminRepository;
 import com.dto.LearnerDto;
 import com.model.Instructor;
-
-import java.util.*;
+import com.utility.CourseSortUtility;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Scanner;
+import java.util.function.ToIntFunction;
 
 public class AdminDaoImpl implements AdminDao {
     AdminRepository adminRepository = new AdminRepository();
@@ -57,6 +60,49 @@ public List<InstructorDto> getInstructorInfo() {
                 .toList();
 
         return filteredList;
+    }
+     @Override
+    public List<CourseDto> getCourseInfoWithSorting() {
+        List<CourseDto> list = adminRepository.getCourseInfo(); 
+        IO.println("1 for Sorting by fee ASC");
+        IO.println("2 for Sorting by fee DESC");
+        IO.println("3 for Sorting by natural order of Id");
+        IO.println("4 for Sorting by course name");
+        int input = sc.nextInt();
+
+        switch(input){
+            case 1->{
+
+                return list.stream()
+                        .sorted(new CourseSortUtility())
+                       
+                        .toList();
+            }
+            case 2->{
+                return
+                        list.stream()
+                                .sorted((CourseDto c1, CourseDto c2) -> { 
+                                     return (int)(c2.fee() - c1.fee());  
+                                })
+                                .toList();
+            }
+            case 3->{
+                     return  list.stream()
+                                
+                             .sorted(Comparator.comparing(CourseDto::courseId))
+                             .toList();
+            }
+            case 4->{
+                return  list.stream()
+                        .sorted((CourseDto c1, CourseDto c2) -> c1.courseName().compareToIgnoreCase(c2.courseName()))
+                        .toList();
+            }
+            default ->{
+                IO.println("invalid input..");
+                return List.of();
+            }
+        }
+
     }
 
 }
