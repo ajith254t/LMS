@@ -7,10 +7,11 @@ import com.repository.AdminRepository;
 import com.dto.LearnerDto;
 import com.model.Instructor;
 
-import java.util.List;
+import java.util.*;
 
 public class AdminDaoImpl implements AdminDao {
     AdminRepository adminRepository = new AdminRepository();
+    Scanner sc = new Scanner(System.in);
 
     @Override
     public void onboardInstructor(Instructor instructor) {
@@ -20,6 +21,7 @@ public class AdminDaoImpl implements AdminDao {
     @Override
     public List<CourseDto> getCourseInfo() {
         return adminRepository.getCourseInfo();
+        
     }
      @Override
     public List<LearnerDto> getLearnerInfo() {
@@ -44,8 +46,17 @@ public List<InstructorDto> getInstructorInfo() {
         for(String dept : listDept){
             IO.println("Press " + count++ + " for " + dept);
         }
+        int input = sc.nextInt();
+        if(input < 1 || input > listDept.size()){
+            IO.println("Invalid dept..");
+            return List.of();
+        }
+        List<CourseDto> filteredList =
+        list.stream()  
+                .filter(dto -> dto.departmentName().equals(listDept.get(input-1)))
+                .toList();
 
-        return null;
+        return filteredList;
     }
 
 }
