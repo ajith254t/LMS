@@ -24,8 +24,19 @@ public class LearnerController {
             if(input == 0) break;
 
             switch(input){
-                case 1->{}
-                case 2->{}
+                case 1 -> {
+                      IO.println("Enter Learner ID:");
+                      int learnerId = sc.nextInt();
+
+              List<CourseDto> enrolledCourses = learnerDao.seeAllEnrolledCourses(learnerId);
+              if (enrolledCourses.isEmpty()) {
+               IO.println("No enrolled courses found for Learner ID: " + learnerId);
+             } else {
+                 IO.println("===== Enrolled Courses =====");
+                  enrolledCourses.forEach(System.out::println);
+                     }
+                   } 
+    case 2->{}
                 case 3->{
                     Map<String, List<CourseDto>> map = learnerDao.viewCoursesByInstructorV1();
                     for(String key :map.keySet()){ 

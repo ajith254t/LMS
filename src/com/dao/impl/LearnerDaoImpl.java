@@ -3,14 +3,22 @@ package com.dao.impl;
 import com.dao.LearnerDao;
 import com.dto.CourseDto;
 import com.repository.AdminRepository;
-
+import com.utility.DBConnection;
+import com.repository.LearnerRepository;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 public class LearnerDaoImpl implements LearnerDao {
     AdminRepository adminRepository = new AdminRepository();
-
+    LearnerRepository learnerRepository = new LearnerRepository();
+    
+    
     @Override
     public Map<String, List<CourseDto>> viewCoursesByInstructorV1() {
         List<CourseDto> listCourses = adminRepository.getCourseInfo();
@@ -18,4 +26,12 @@ public class LearnerDaoImpl implements LearnerDao {
         return listCourses.stream()
                 .collect(Collectors.groupingBy(CourseDto::instructorName));
    }
+   @Override
+    public List<CourseDto> seeAllEnrolledCourses(int learnerId) {
+        return learnerRepository.getEnrolledCoursesByLearnerId(learnerId);
+    }
+
+    
 }
+   
+
