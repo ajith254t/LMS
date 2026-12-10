@@ -18,7 +18,7 @@ public class LearnerRepository {
                 SELECT c.id AS course_id,
                        c.name AS course_name,
                        c.fee,
-                       i.name AS instructor_name,
+                       i.name AS instructor_name,1
                        d.name AS department_name
                 FROM learner_course lc
                 JOIN course c ON lc.course_id = c.id
