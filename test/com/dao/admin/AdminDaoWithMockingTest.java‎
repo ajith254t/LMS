@@ -13,7 +13,7 @@ import java.util.Arrays;
 import java.util.List;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(MockitoExtension.class) // this loads mockito
+@ExtendWith(MockitoExtension.class) 
 public class AdminDaoWithMockingTest {
     @InjectMocks
     AdminDao adminDao = new AdminDaoImpl();
