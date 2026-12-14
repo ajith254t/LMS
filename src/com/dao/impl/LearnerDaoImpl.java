@@ -1,5 +1,5 @@
 package com.dao.impl;
-
+import com.dto.CourseInstructorStatDto;
 import com.dao.LearnerDao;
 import com.dto.CourseDto;
 import com.repository.AdminRepository;
@@ -38,6 +38,12 @@ public class LearnerDaoImpl implements LearnerDao {
     public List<CourseDto> seeAllEnrolledCourses(int learnerId) {
         return learnerRepository.getEnrolledCoursesByLearnerId(learnerId);
     }
+      @Override
+    public List<CourseInstructorStatDto> viewCoursesByInstructorV2() { // group by using SQL
+        List<CourseInstructorStatDto> list =  adminRepository.getCourseInstructorStat();
+        return list;
+    }
+    
 
     
 }

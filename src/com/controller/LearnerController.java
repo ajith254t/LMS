@@ -3,7 +3,7 @@ package com.controller;
 import com.dao.LearnerDao;
 import com.dao.impl.LearnerDaoImpl;
 import com.dto.CourseDto;
-
+import com.dto.CourseInstructorStatDto;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -18,6 +18,7 @@ public class LearnerController {
             IO.println("1 to see all enrolled courses");
             IO.println("2 to enroll in a course");
             IO.println("3. View Courses by Instructor");
+             IO.println("4. View Courses & Instructor Stat");
             IO.println("0. Exit");
             IO.println("------------------------------------------");
             int input = sc.nextInt();
@@ -73,6 +74,12 @@ public class LearnerController {
                         list.forEach(System.out :: println);
                     }
                 }
+
+                   case 4->{
+                    List<CourseInstructorStatDto> listDto = learnerDao.viewCoursesByInstructorV2();
+                    listDto.forEach(System.out :: println);
+                }
+
                 default->{IO.println("Invalid input");}
             }
         }
