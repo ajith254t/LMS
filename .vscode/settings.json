@@ -5,5 +5,14 @@
     ],
     "java.project.referencedLibraries": [
         "lib/**/*.jar"
-    ]
+    ],
+    "java.test.config": [
+        {
+            "name": "MockitoAgent",
+            "vmArgs": [
+                "-javaagent:${workspaceFolder}\\lib\\byte-buddy-agent-1.17.7.jar"
+            ]
+        }
+    ],
+    "java.test.defaultConfig": "MockitoAgent"
 }

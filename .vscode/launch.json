@@ -1,0 +1,91 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "LMSApp",
+            "request": "launch",
+            "mainClass": "com.main.LMSApp",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "DBConnection",
+            "request": "launch",
+            "mainClass": "com.utility.DBConnection",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "AtomicDemo",
+            "request": "launch",
+            "mainClass": "com.utility.multithread.AtomicDemo",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "ConcurrentHashMapDemo",
+            "request": "launch",
+            "mainClass": "com.utility.multithread.ConcurrentHashMapDemo",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "HashMapDemo",
+            "request": "launch",
+            "mainClass": "com.utility.multithread.HashMapDemo",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "RaceCondition",
+            "request": "launch",
+            "mainClass": "com.utility.multithread.RaceCondition",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "SynchronizedDemo",
+            "request": "launch",
+            "mainClass": "com.utility.multithread.SynchronizedDemo",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "ThreadsWithExecutor",
+            "request": "launch",
+            "mainClass": "com.utility.multithread.ThreadsWithExecutor",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "ThreadsWithoutExecutor",
+            "request": "launch",
+            "mainClass": "com.utility.multithread.ThreadsWithoutExecutor",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "WithThread",
+            "request": "launch",
+            "mainClass": "com.utility.multithread.WithThread",
+            "projectName": "LMS_f8366ad6"
+        },
+        {
+            "type": "java",
+            "name": "WithoutThread",
+            "request": "launch",
+            "mainClass": "com.utility.multithread.WithoutThread",
+            "projectName": "LMS_f8366ad6"
+        }
+    ]
+}
