@@ -1,12 +1,6 @@
 package com.main;
 
 import com.controller.AuthController;
-//import com.dao.AuthDao;
-//import com.dao.impl.AuthDaoImpl;
-
-//import com.enums.Role;
-//import com.exception.InvalidCredentialsException;
-
 import java.util.Scanner;
 
 public class LMSApp {

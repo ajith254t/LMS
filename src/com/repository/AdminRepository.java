@@ -1,17 +1,17 @@
 package com.repository;
-import com.dto.CourseInstructorStatDto;
-import com.dto.CourseDto;
-import com.dto.InstructorDto;
-import com.dto.LearnerDto;
-import com.model.Instructor;
-import com.utility.DBConnection;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.dto.CourseDto;
+import com.dto.CourseInstructorStatDto;
+import com.dto.InstructorDto;
+import com.dto.LearnerDto;
+import com.model.Instructor;
+import com.utility.DBConnection;
 
 public class AdminRepository {
 

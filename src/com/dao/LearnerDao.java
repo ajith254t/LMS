@@ -1,14 +1,16 @@
 package com.dao;
 
-import com.dto.CourseDto;
-import com.dto.CourseInstructorStatDto;
 import java.util.List;
 import java.util.Map;
 
+import com.dto.CourseDto;
+import com.dto.CourseInstructorStatDto;
+
 public interface LearnerDao {
+    int getOrCreateLearnerIdByUsername(String username);
     List<CourseDto> viewAllCourses();
     boolean enrollInCourse(int learnerId, int courseId, String coupon);
-    List<CourseDto> seeAllEnrolledCourses(int learnerId);
     Map<String, List<CourseDto>> viewCoursesByInstructorV1();
-     List<CourseInstructorStatDto> viewCoursesByInstructorV2();
+    List<CourseDto> seeAllEnrolledCourses(int learnerId);
+    List<CourseInstructorStatDto> viewCoursesByInstructorV2();
 }

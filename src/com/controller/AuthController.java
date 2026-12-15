@@ -1,24 +1,26 @@
 package com.controller;
 
+import java.util.List;
+import java.util.Scanner;
+
 import com.dao.AuthDao;
 import com.dao.impl.AuthDaoImpl;
 import com.dto.CourseDto;
 import com.dto.InstructorDto;
+import com.dto.LearnerDto;
 import com.enums.Role;
 import com.exception.InvalidCredentialsException;
 import com.model.Contact;
 import com.model.Learner;
 import com.model.User;
-import com.dto.LearnerDto;
-import java.util.List;
-import java.util.Scanner;
 
 public class AuthController {
     AuthDao authDao = new AuthDaoImpl();
     Scanner sc = new Scanner(System.in);
     AdminController adminController = new AdminController();
     LearnerController learnerController = new LearnerController();
-    public void displayMenu(){
+
+    public void displayMenu() {
         IO.println("----------LOGIN------------");
         IO.println("1 to Login");
         IO.println("2 to SignUp");
@@ -26,53 +28,54 @@ public class AuthController {
         IO.println("---------------------------");
     }
 
-    public void login(){
+    public void login() {
         IO.println("Username:");
         String username = sc.next();
         IO.println("Password:");
         String password = sc.next();
-        try{
-            Role role = authDao.login(username,password);
+        try {
+            Role role = authDao.login(username, password);
             IO.println("Welcome " + username);
-            switch(role){
-                 case Role.LEARNER -> {
-                    learnerController.process();
+            switch (role) {
+                case LEARNER -> {
+                    learnerController.process(username);
                 }
-                case Role.INSTRUCTOR -> {}
-                case Role.ADMIN -> {
-                    while(true){
+                case INSTRUCTOR -> {
+                    // Show instructor courses
+                    // Edit instructor Profile - edit email and contact.
+                }
+                case ADMIN -> {
+                    while (true) {
                         adminController.displayMenu();
                         int input = sc.nextInt();
-                        if(input == 0)
+                        if (input == 0) {
                             break;
-                        switch(input){
-                            case 1 ->{
-                                 
+                        }
+                        switch (input) {
+                            case 1 -> {
                                 adminController.instructorSignUp();
                                 break;
                             }
-                            case 2 ->{
-                                List<CourseDto> list =  adminController.getCoursesInfo();
-                                list.forEach(System.out :: println);
+                            case 2 -> {
+                                List<CourseDto> list = adminController.getCoursesInfo();
+                                list.forEach(System.out::println);
                                 break;
                             }
-                            case 3 ->
-                            {
-                                List<LearnerDto> list =  adminController.getLearnerInfo();
-                                list.forEach(System.out :: println);
+                            case 3 -> {
+                                List<LearnerDto> list = adminController.getLearnerInfo();
+                                list.forEach(System.out::println);
                             }
-                            case 4 -> 
-                            {
-                                 List<InstructorDto> list = adminController.getInstructorInfo();
-                                 list.forEach(System.out::println);
+                            case 4 -> {
+                                List<InstructorDto> list = adminController.getInstructorInfo();
+                                list.forEach(System.out::println);
                             }
-                            case 5->{
+                            case 5 -> {
                                 List<CourseDto> list = adminController.getCourseInfoByDepartment();
-                                 list.forEach(System.out :: println);
+                                list.forEach(System.out::println);
                             }
-                            case 6->{
+                            case 6 -> {
                                 List<CourseDto> list = adminController.getCourseInfoWithSorting();
-                                list.forEach(System.out :: println);
+                                list.forEach(System.out::println);
                             }
                             default -> {
                                 IO.println("invalid input, try again");
@@ -81,13 +84,12 @@ public class AuthController {
                     }
                 }
             }
-
-        }
-        catch(InvalidCredentialsException e) {
+        } catch (InvalidCredentialsException e) {
             IO.println(e.getMessage());
         }
     }
-    public void signUp(){
+
+    public void signUp() {
         IO.println("Enter name: ");
         String name = sc.nextLine();
         IO.println("Enter username: ");
@@ -100,7 +102,6 @@ public class AuthController {
         String email = sc.nextLine();
         // skipping address as address_id can be null
 
-        // prepare objects and give objects to dao
         User user = new User(username, password, Role.LEARNER, true);
         Contact contact = new Contact();
         contact.setPrimaryContact(phone);
