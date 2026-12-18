@@ -1,22 +1,20 @@
 package com.model;
 
 public class Student {
-    private long id;
+    private int id;
     private String name;
-    private int age;
-    private String city;
+    private double price ;
     public Student() {
     }
-    public Student(long id, String name, int age, String city) {
+    public Student(int id, String name, double price) {
         this.id = id;
         this.name = name;
-        this.age = age;
-        this.city = city;
+        this.price = price;
     }
-    public long getId() {
+    public int getId() {
         return id;
     }
-    public void setId(long id) {
+    public void setId(int id) {
         this.id = id;
     }
     public String getName() {
@@ -25,22 +23,17 @@ public class Student {
     public void setName(String name) {
         this.name = name;
     }
-    public int getAge() {
-        return age;
+    public double getPrice() {
+        return price;
     }
-    public void setAge(int age) {
-        this.age = age;
-    }
-    public String getCity() {
-        return city;
-    }
-    public void setCity(String city) {
-        this.city = city;
+    public void setPrice(double price) {
+        this.price = price;
     }
     @Override
     public String toString() {
-        return "Student [id=" + id + ", name=" + name + ", age=" + age + ", city=" + city + "]";
+        return "Student [id=" + id + ", name=" + name + ", price=" + price + "]";
     }
     
-    
 }
+
+    

@@ -1,7 +1,9 @@
 package com.main;
 
-import com.controller.AuthController;
 import java.util.Scanner;
+
+import com.controller.AuthController;
+import com.controller.ProductReviewController;
 
 public class LMSApp {
     void main(){
@@ -20,6 +22,11 @@ public class LMSApp {
                 case 2-> {
                     authController.signUp();
                     IO.println("SignUp success , please login");
+                }
+                case 3->
+                {
+                    ProductReviewController p=new ProductReviewController();
+                    p.fetchReview(sc);
                 }
                 default-> {}
             }

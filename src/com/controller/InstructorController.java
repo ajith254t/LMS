@@ -9,8 +9,8 @@ import com.dto.CourseDto;
 import com.model.Contact;
 
 public class InstructorController {
-    private final Scanner sc = new Scanner(System.in);
-    private final InstructorDao instructorDao = new InstructorDaoImpl();
+     Scanner sc = new Scanner(System.in);
+    InstructorDao instructorDao = new InstructorDaoImpl();
 
     public void process(String username) {
         int instructorId = instructorDao.getInstructorIdByUsername(username);

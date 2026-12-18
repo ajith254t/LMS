@@ -24,6 +24,7 @@ public class AuthController {
         IO.println("----------LOGIN------------");
         IO.println("1 to Login");
         IO.println("2 to SignUp");
+        IO.println("3 to To show Product Review based on productId");
         IO.println("0 to Exit");
         IO.println("---------------------------");
     }
@@ -99,7 +100,7 @@ public class AuthController {
         String phone = sc.nextLine();
         IO.println("Enter main email: ");
         String email = sc.nextLine();
-        // skipping address as address_id can be null
+        
 
         User user = new User(username, password, Role.LEARNER, true);
         Contact contact = new Contact();

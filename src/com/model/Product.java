@@ -1,16 +1,16 @@
 package com.model;
 
-public class Review {
+public class Product {
     private long id;
     private double rating;
     private String reviewText;
     private Learner learner;
     private Course course;
 
-    public Review() {
+    public Product() {
     }
 
-    public Review(long id, double rating, String reviewText, Learner learner, Course course) {
+    public Product(long id, double rating, String reviewText, Learner learner, Course course) {
         this.id = id;
         this.rating = rating;
         this.reviewText = reviewText;

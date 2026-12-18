@@ -1,17 +1,17 @@
 package com.dao.impl;
 
-import com.dao.AdminDao;
-import com.dto.CourseDto;
-import com.dto.InstructorDto;
-import com.repository.AdminRepository;
-import com.dto.LearnerDto;
-import com.model.Instructor;
-import com.utility.CourseSortUtility;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Scanner;
-import java.util.function.ToIntFunction;
-import java.util.function.ToIntFunction;
+
+import com.dao.AdminDao;
+import com.dto.CourseDto;
+import com.dto.InstructorDto;
+import com.dto.LearnerDto;
+import com.model.Instructor;
+import com.repository.AdminRepository;
+import com.utility.CourseSortUtility;
+
 
 public class AdminDaoImpl implements AdminDao {
     AdminRepository adminRepository = new AdminRepository();
